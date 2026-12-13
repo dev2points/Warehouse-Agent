@@ -25,7 +25,7 @@ class Agent:
     t = steps_remaining (với gamma = 1.0, khớp hoàn toàn với tổng reward của môi trường).
     """
 
-    def __init__(self, gamma=0.99):
+    def __init__(self, gamma=0.999):
         self.gamma = gamma
         self.policy = {}
         self.horizon = 100
