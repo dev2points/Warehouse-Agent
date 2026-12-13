@@ -35,12 +35,12 @@ class Agent:
         self.goal = tuple(obs['goal'])
         self.slip_prob = obs.get('slip_probability', 0.2)
 
-        # Lấy tham số thưởng mặc định theo mô hình MDP của môi trường
-        self.r_step = -0.10
-        self.r_bump = -0.50
-        self.r_pickup = 2.00
-        self.r_goal = 10.00
-        self.r_shaping = 0.15
+        rewards = obs.get('rewards', {})
+        self.r_step = rewards.get('step', -0.10)
+        self.r_bump = rewards.get('collision', -0.50)
+        self.r_pickup = rewards.get('pickup', 2.00)
+        self.r_goal = rewards.get('delivery', 10.00)
+        self.r_shaping = rewards.get('shaping_weight', 0.15)
 
         self._solve_value_iteration()
 
@@ -115,47 +115,44 @@ class Agent:
             for carrying in (False, True)
         ]
 
+        transitions = {
+            s: [self._transitions(s, a) for a in ACTIONS]
+            for s in states
+        }
         V = {s: 0.0 for s in states}
 
-        # Lặp cập nhật phương trình Bellman tối ưu
+        # Lặp cập nhật phương trình Bellman tối ưu (Gauss-Seidel in-place)
         for _ in range(self.max_iterations):
             delta = 0.0
-            new_V = {}
 
             for s in states:
                 r, c, carrying = s
                 # Trạng thái kết thúc: đã mang hàng tới Goal
                 if carrying and (r, c) == self.goal:
-                    new_V[s] = 0.0
                     continue
 
-                best_q = float('-inf')
-                for action in ACTIONS:
-                    q_val = 0.0
-                    for prob, nxt, reward, done in self._transitions(s, action):
-                        future = 0.0 if done else self.gamma * V[nxt]
-                        q_val += prob * (reward + future)
-                    if q_val > best_q:
-                        best_q = q_val
+                best_q = max(
+                    sum(
+                        prob * (reward + (0.0 if done else self.gamma * V[nxt]))
+                        for prob, nxt, reward, done in t_sa
+                    )
+                    for t_sa in transitions[s]
+                )
 
-                new_V[s] = best_q
                 delta = max(delta, abs(best_q - V[s]))
+                V[s] = best_q
 
-            V = new_V
             if delta < self.theta:
                 break
 
         # Trích xuất chính sách tối ưu pi*(s)
-        self.policy = {}
-        for s in states:
-            best_action = ACTIONS[0]
-            best_q = float('-inf')
-            for action in ACTIONS:
-                q_val = 0.0
-                for prob, nxt, reward, done in self._transitions(s, action):
-                    future = 0.0 if done else self.gamma * V[nxt]
-                    q_val += prob * (reward + future)
-                if q_val > best_q:
-                    best_q = q_val
-                    best_action = action
-            self.policy[s] = best_action
+        self.policy = {
+            s: max(
+                zip(ACTIONS, transitions[s]),
+                key=lambda item: sum(
+                    prob * (reward + (0.0 if done else self.gamma * V[nxt]))
+                    for prob, nxt, reward, done in item[1]
+                ),
+            )[0]
+            for s in states
+        }

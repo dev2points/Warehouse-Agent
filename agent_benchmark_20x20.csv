@@ -1,0 +1,8 @@
+agent,episodes,success_rate,mean_reward,mean_steps,mean_steps_successful
+agent.py,20,0.0,-53.003,100,
+bfs.py,20,100.0,6.13,84.95,84.95
+a_star.py,20,100.0,5.85,83.5,83.5
+risk_a_star.py,20,100.0,5.99,87.35,87.35
+mdp.py,20,100.0,6.22,84.8,84.8
+mdp_2_phase.py,20,100.0,6.22,84.8,84.8
+risk_mdp.py,20,100.0,6.21,84.9,84.9
