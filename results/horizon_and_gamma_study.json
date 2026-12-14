@@ -1,0 +1,826 @@
+{
+  "gammas": [
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999,
+    1.0
+  ],
+  "horizons": [
+    20,
+    25,
+    30,
+    40,
+    60,
+    100
+  ],
+  "gamma_study": {
+    "0.3": {
+      "0.8": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.7889,
+        "mean_reward": 4.297,
+        "std_reward": 9.124,
+        "mean_steps": 52.2,
+        "mean_steps_successful": 39.41,
+        "mean_collisions": 6.8,
+        "time_s": 4.52,
+        "ms_per_episode": 50.22
+      },
+      "0.9": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.8333,
+        "mean_reward": 6.017,
+        "std_reward": 6.467,
+        "mean_steps": 48.86,
+        "mean_steps_successful": 38.63,
+        "mean_collisions": 6.19,
+        "time_s": 4.46,
+        "ms_per_episode": 49.55
+      },
+      "0.95": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.8778,
+        "mean_reward": 6.542,
+        "std_reward": 5.616,
+        "mean_steps": 48.76,
+        "mean_steps_successful": 41.62,
+        "mean_collisions": 6.47,
+        "time_s": 4.522,
+        "ms_per_episode": 50.25
+      },
+      "0.99": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.9,
+        "mean_reward": 6.729,
+        "std_reward": 5.606,
+        "mean_steps": 48.38,
+        "mean_steps_successful": 42.64,
+        "mean_collisions": 6.72,
+        "time_s": 4.454,
+        "ms_per_episode": 49.49
+      },
+      "0.999": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.9111,
+        "mean_reward": 6.849,
+        "std_reward": 5.387,
+        "mean_steps": 48.47,
+        "mean_steps_successful": 43.44,
+        "mean_collisions": 6.71,
+        "time_s": 4.44,
+        "ms_per_episode": 49.34
+      },
+      "1.0": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.3,
+        "max_steps": 100,
+        "success_rate": 0.9111,
+        "mean_reward": 6.809,
+        "std_reward": 5.418,
+        "mean_steps": 48.71,
+        "mean_steps_successful": 43.71,
+        "mean_collisions": 6.81,
+        "time_s": 4.483,
+        "ms_per_episode": 49.81
+      }
+    },
+    "0.4": {
+      "0.8": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.5667,
+        "mean_reward": -1.636,
+        "std_reward": 11.341,
+        "mean_steps": 62.41,
+        "mean_steps_successful": 33.67,
+        "mean_collisions": 10.1,
+        "time_s": 4.455,
+        "ms_per_episode": 49.5
+      },
+      "0.9": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.7111,
+        "mean_reward": 2.119,
+        "std_reward": 7.644,
+        "mean_steps": 58.11,
+        "mean_steps_successful": 41.09,
+        "mean_collisions": 8.94,
+        "time_s": 4.52,
+        "ms_per_episode": 50.22
+      },
+      "0.95": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.7556,
+        "mean_reward": 2.892,
+        "std_reward": 7.211,
+        "mean_steps": 55.51,
+        "mean_steps_successful": 41.12,
+        "mean_collisions": 8.98,
+        "time_s": 4.499,
+        "ms_per_episode": 49.98
+      },
+      "0.99": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.7556,
+        "mean_reward": 2.808,
+        "std_reward": 7.348,
+        "mean_steps": 55.46,
+        "mean_steps_successful": 41.04,
+        "mean_collisions": 9.21,
+        "time_s": 4.452,
+        "ms_per_episode": 49.47
+      },
+      "0.999": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.7667,
+        "mean_reward": 2.938,
+        "std_reward": 7.286,
+        "mean_steps": 55.61,
+        "mean_steps_successful": 42.1,
+        "mean_collisions": 9.19,
+        "time_s": 4.481,
+        "ms_per_episode": 49.79
+      },
+      "1.0": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn",
+          "warehouse_20x20",
+          "warehouse_30x30",
+          "warehouse_40x40"
+        ],
+        "slip_probability": 0.4,
+        "max_steps": 100,
+        "success_rate": 0.7667,
+        "mean_reward": 2.927,
+        "std_reward": 7.262,
+        "mean_steps": 55.61,
+        "mean_steps_successful": 42.1,
+        "mean_collisions": 9.21,
+        "time_s": 4.524,
+        "ms_per_episode": 50.26
+      }
+    }
+  },
+  "horizon_study": {
+    "a_star": {
+      "20": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 20,
+        "success_rate": 0.1,
+        "mean_reward": -0.159,
+        "std_reward": 3.894,
+        "mean_steps": 19.76,
+        "mean_steps_successful": 17.56,
+        "mean_collisions": 4.58,
+        "time_s": 0.063,
+        "ms_per_episode": 0.69
+      },
+      "25": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 25,
+        "success_rate": 0.2667,
+        "mean_reward": 1.047,
+        "std_reward": 5.626,
+        "mean_steps": 23.99,
+        "mean_steps_successful": 21.21,
+        "mean_collisions": 5.53,
+        "time_s": 0.073,
+        "ms_per_episode": 0.82
+      },
+      "30": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 30,
+        "success_rate": 0.5,
+        "mean_reward": 3.019,
+        "std_reward": 6.462,
+        "mean_steps": 27.19,
+        "mean_steps_successful": 24.38,
+        "mean_collisions": 6.27,
+        "time_s": 0.102,
+        "ms_per_episode": 1.13
+      },
+      "40": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 40,
+        "success_rate": 0.8333,
+        "mean_reward": 5.846,
+        "std_reward": 5.63,
+        "mean_steps": 30.43,
+        "mean_steps_successful": 28.52,
+        "mean_collisions": 7.12,
+        "time_s": 0.088,
+        "ms_per_episode": 0.98
+      },
+      "60": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 60,
+        "success_rate": 1.0,
+        "mean_reward": 7.404,
+        "std_reward": 2.612,
+        "mean_steps": 31.23,
+        "mean_steps_successful": 31.23,
+        "mean_collisions": 7.34,
+        "time_s": 0.09,
+        "ms_per_episode": 1.01
+      },
+      "100": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 100,
+        "success_rate": 1.0,
+        "mean_reward": 7.404,
+        "std_reward": 2.612,
+        "mean_steps": 31.23,
+        "mean_steps_successful": 31.23,
+        "mean_collisions": 7.34,
+        "time_s": 0.091,
+        "ms_per_episode": 1.01
+      }
+    },
+    "risk_a_star": {
+      "20": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 20,
+        "success_rate": 0.1111,
+        "mean_reward": 0.038,
+        "std_reward": 4.052,
+        "mean_steps": 19.77,
+        "mean_steps_successful": 17.9,
+        "mean_collisions": 4.48,
+        "time_s": 0.151,
+        "ms_per_episode": 1.68
+      },
+      "25": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 25,
+        "success_rate": 0.2222,
+        "mean_reward": 0.69,
+        "std_reward": 5.34,
+        "mean_steps": 24.02,
+        "mean_steps_successful": 20.6,
+        "mean_collisions": 5.36,
+        "time_s": 0.186,
+        "ms_per_episode": 2.06
+      },
+      "30": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 30,
+        "success_rate": 0.5111,
+        "mean_reward": 3.255,
+        "std_reward": 6.428,
+        "mean_steps": 27.29,
+        "mean_steps_successful": 24.7,
+        "mean_collisions": 6.01,
+        "time_s": 0.203,
+        "ms_per_episode": 2.26
+      },
+      "40": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 40,
+        "success_rate": 0.8444,
+        "mean_reward": 6.17,
+        "std_reward": 5.43,
+        "mean_steps": 30.36,
+        "mean_steps_successful": 28.58,
+        "mean_collisions": 6.71,
+        "time_s": 0.224,
+        "ms_per_episode": 2.49
+      },
+      "60": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 60,
+        "success_rate": 1.0,
+        "mean_reward": 7.622,
+        "std_reward": 2.578,
+        "mean_steps": 31.22,
+        "mean_steps_successful": 31.22,
+        "mean_collisions": 6.91,
+        "time_s": 0.228,
+        "ms_per_episode": 2.53
+      },
+      "100": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 100,
+        "success_rate": 1.0,
+        "mean_reward": 7.622,
+        "std_reward": 2.578,
+        "mean_steps": 31.22,
+        "mean_steps_successful": 31.22,
+        "mean_collisions": 6.91,
+        "time_s": 0.225,
+        "ms_per_episode": 2.5
+      }
+    },
+    "mdp": {
+      "20": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 20,
+        "success_rate": 0.1222,
+        "mean_reward": 0.2,
+        "std_reward": 4.172,
+        "mean_steps": 19.73,
+        "mean_steps_successful": 17.82,
+        "mean_collisions": 4.52,
+        "time_s": 2.383,
+        "ms_per_episode": 26.48
+      },
+      "25": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 25,
+        "success_rate": 0.2778,
+        "mean_reward": 1.339,
+        "std_reward": 5.665,
+        "mean_steps": 23.84,
+        "mean_steps_successful": 20.84,
+        "mean_collisions": 5.32,
+        "time_s": 2.42,
+        "ms_per_episode": 26.89
+      },
+      "30": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 30,
+        "success_rate": 0.5556,
+        "mean_reward": 3.769,
+        "std_reward": 6.363,
+        "mean_steps": 26.88,
+        "mean_steps_successful": 24.38,
+        "mean_collisions": 6.01,
+        "time_s": 2.367,
+        "ms_per_episode": 26.3
+      },
+      "40": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 40,
+        "success_rate": 0.8444,
+        "mean_reward": 6.27,
+        "std_reward": 5.474,
+        "mean_steps": 29.7,
+        "mean_steps_successful": 27.8,
+        "mean_collisions": 6.66,
+        "time_s": 2.41,
+        "ms_per_episode": 26.78
+      },
+      "60": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 60,
+        "success_rate": 1.0,
+        "mean_reward": 7.729,
+        "std_reward": 2.542,
+        "mean_steps": 30.49,
+        "mean_steps_successful": 30.49,
+        "mean_collisions": 6.84,
+        "time_s": 2.39,
+        "ms_per_episode": 26.56
+      },
+      "100": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 100,
+        "success_rate": 1.0,
+        "mean_reward": 7.729,
+        "std_reward": 2.542,
+        "mean_steps": 30.49,
+        "mean_steps_successful": 30.49,
+        "mean_collisions": 6.84,
+        "time_s": 2.419,
+        "ms_per_episode": 26.88
+      }
+    },
+    "agent": {
+      "20": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 20,
+        "success_rate": 0.1222,
+        "mean_reward": 0.289,
+        "std_reward": 4.153,
+        "mean_steps": 19.72,
+        "mean_steps_successful": 17.73,
+        "mean_collisions": 4.28,
+        "time_s": 0.255,
+        "ms_per_episode": 2.83
+      },
+      "25": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 25,
+        "success_rate": 0.3111,
+        "mean_reward": 1.54,
+        "std_reward": 5.817,
+        "mean_steps": 23.9,
+        "mean_steps_successful": 21.46,
+        "mean_collisions": 5.39,
+        "time_s": 0.287,
+        "ms_per_episode": 3.19
+      },
+      "30": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 30,
+        "success_rate": 0.5444,
+        "mean_reward": 3.587,
+        "std_reward": 6.217,
+        "mean_steps": 26.81,
+        "mean_steps_successful": 24.14,
+        "mean_collisions": 6,
+        "time_s": 0.326,
+        "ms_per_episode": 3.63
+      },
+      "40": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 40,
+        "success_rate": 0.8556,
+        "mean_reward": 6.279,
+        "std_reward": 5.493,
+        "mean_steps": 29.51,
+        "mean_steps_successful": 27.74,
+        "mean_collisions": 6.82,
+        "time_s": 0.386,
+        "ms_per_episode": 4.29
+      },
+      "60": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 60,
+        "success_rate": 1.0,
+        "mean_reward": 7.72,
+        "std_reward": 2.545,
+        "mean_steps": 30.52,
+        "mean_steps_successful": 30.52,
+        "mean_collisions": 6.86,
+        "time_s": 0.512,
+        "ms_per_episode": 5.68
+      },
+      "100": {
+        "episodes": 90,
+        "maps": [
+          "warehouse_a",
+          "warehouse_b",
+          "warehouse_c",
+          "warehouse_hard",
+          "warehouse_corridor",
+          "warehouse_u_turn"
+        ],
+        "slip_probability": 0.35,
+        "max_steps": 100,
+        "success_rate": 1.0,
+        "mean_reward": 7.729,
+        "std_reward": 2.528,
+        "mean_steps": 30.49,
+        "mean_steps_successful": 30.49,
+        "mean_collisions": 6.84,
+        "time_s": 0.772,
+        "ms_per_episode": 8.58
+      }
+    }
+  }
+}
