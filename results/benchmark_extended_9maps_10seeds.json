@@ -1,0 +1,140 @@
+{
+  "BFS (Baseline)": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 9.758,
+    "mean_steps": 41.53,
+    "mean_steps_successful": 41.53,
+    "mean_collisions": 4.24,
+    "runtime_sec": 0.579
+  },
+  "A* (Baseline)": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 9.829,
+    "mean_steps": 41.43,
+    "mean_steps_successful": 41.43,
+    "mean_collisions": 4.12,
+    "runtime_sec": 0.268
+  },
+  "Risk-Aware A*": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 9.909,
+    "mean_steps": 41.47,
+    "mean_steps_successful": 41.47,
+    "mean_collisions": 3.96,
+    "runtime_sec": 0.736
+  },
+  "MDP (Value Iteration)": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 10.007,
+    "mean_steps": 40.6,
+    "mean_steps_successful": 40.6,
+    "mean_collisions": 3.93,
+    "runtime_sec": 16.237
+  },
+  "Risk-Aware MDP": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 10.007,
+    "mean_steps": 40.6,
+    "mean_steps_successful": 40.6,
+    "mean_collisions": 3.93,
+    "runtime_sec": 31.425
+  },
+  "agent.py (Finite-Horizon MDP)": {
+    "episodes": 90,
+    "maps": [
+      "warehouse_a",
+      "warehouse_b",
+      "warehouse_c",
+      "warehouse_hard",
+      "warehouse_corridor",
+      "warehouse_u_turn",
+      "warehouse_20x20",
+      "warehouse_30x30",
+      "warehouse_40x40"
+    ],
+    "seeds_count": 10,
+    "slip_probability": 0.2,
+    "max_steps": 100,
+    "success_rate": 1.0,
+    "mean_reward": 10.007,
+    "mean_steps": 40.6,
+    "mean_steps_successful": 40.6,
+    "mean_collisions": 3.93,
+    "runtime_sec": 18.861
+  }
+}

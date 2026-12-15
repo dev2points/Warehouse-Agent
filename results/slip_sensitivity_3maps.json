@@ -1,0 +1,437 @@
+{
+  "0.0": {
+    "BFS (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.0,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.55,
+      "mean_steps": 14,
+      "mean_steps_successful": 14,
+      "mean_collisions": 0,
+      "runtime_sec": 0.011
+    },
+    "A* (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.0,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.55,
+      "mean_steps": 14,
+      "mean_steps_successful": 14,
+      "mean_collisions": 0,
+      "runtime_sec": 0.01
+    },
+    "Risk-Aware A*": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.0,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.55,
+      "mean_steps": 14,
+      "mean_steps_successful": 14,
+      "mean_collisions": 0,
+      "runtime_sec": 0.017
+    },
+    "MDP (Value Iteration)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.0,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.55,
+      "mean_steps": 14,
+      "mean_steps_successful": 14,
+      "mean_collisions": 0,
+      "runtime_sec": 0.126
+    },
+    "agent.py (Finite-Horizon MDP)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.0,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.55,
+      "mean_steps": 14,
+      "mean_steps_successful": 14,
+      "mean_collisions": 0,
+      "runtime_sec": 0.76
+    }
+  },
+  "0.1": {
+    "BFS (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.1,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.883,
+      "mean_steps": 16,
+      "mean_steps_successful": 16,
+      "mean_collisions": 0.93,
+      "runtime_sec": 0.014
+    },
+    "A* (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.1,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.937,
+      "mean_steps": 15.97,
+      "mean_steps_successful": 15.97,
+      "mean_collisions": 0.83,
+      "runtime_sec": 0.013
+    },
+    "Risk-Aware A*": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.1,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.003,
+      "mean_steps": 16.13,
+      "mean_steps_successful": 16.13,
+      "mean_collisions": 0.67,
+      "runtime_sec": 0.021
+    },
+    "MDP (Value Iteration)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.1,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.003,
+      "mean_steps": 16.13,
+      "mean_steps_successful": 16.13,
+      "mean_collisions": 0.67,
+      "runtime_sec": 0.331
+    },
+    "agent.py (Finite-Horizon MDP)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.1,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 12.003,
+      "mean_steps": 16.13,
+      "mean_steps_successful": 16.13,
+      "mean_collisions": 0.67,
+      "runtime_sec": 1.078
+    }
+  },
+  "0.2": {
+    "BFS (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.2,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.163,
+      "mean_steps": 18.37,
+      "mean_steps_successful": 18.37,
+      "mean_collisions": 1.9,
+      "runtime_sec": 0.016
+    },
+    "A* (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.2,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.19,
+      "mean_steps": 18.27,
+      "mean_steps_successful": 18.27,
+      "mean_collisions": 1.87,
+      "runtime_sec": 0.014
+    },
+    "Risk-Aware A*": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.2,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.317,
+      "mean_steps": 18.33,
+      "mean_steps_successful": 18.33,
+      "mean_collisions": 1.6,
+      "runtime_sec": 0.026
+    },
+    "MDP (Value Iteration)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.2,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.317,
+      "mean_steps": 18.33,
+      "mean_steps_successful": 18.33,
+      "mean_collisions": 1.6,
+      "runtime_sec": 0.445
+    },
+    "agent.py (Finite-Horizon MDP)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.2,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 11.317,
+      "mean_steps": 18.33,
+      "mean_steps_successful": 18.33,
+      "mean_collisions": 1.6,
+      "runtime_sec": 1.084
+    }
+  },
+  "0.3": {
+    "BFS (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.3,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 9.47,
+      "mean_steps": 23.13,
+      "mean_steps_successful": 23.13,
+      "mean_collisions": 4.33,
+      "runtime_sec": 0.032
+    },
+    "A* (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.3,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 9.65,
+      "mean_steps": 24.5,
+      "mean_steps_successful": 24.5,
+      "mean_collisions": 3.7,
+      "runtime_sec": 0.018
+    },
+    "Risk-Aware A*": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.3,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 9.903,
+      "mean_steps": 23.97,
+      "mean_steps_successful": 23.97,
+      "mean_collisions": 3.3,
+      "runtime_sec": 0.033
+    },
+    "MDP (Value Iteration)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.3,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 9.783,
+      "mean_steps": 22.83,
+      "mean_steps_successful": 22.83,
+      "mean_collisions": 3.77,
+      "runtime_sec": 0.603
+    },
+    "agent.py (Finite-Horizon MDP)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.3,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 9.723,
+      "mean_steps": 23.1,
+      "mean_steps_successful": 23.1,
+      "mean_collisions": 3.83,
+      "runtime_sec": 1.102
+    }
+  },
+  "0.4": {
+    "BFS (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.4,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 7.837,
+      "mean_steps": 28.63,
+      "mean_steps_successful": 28.63,
+      "mean_collisions": 6.5,
+      "runtime_sec": 0.024
+    },
+    "A* (Baseline)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.4,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 7.703,
+      "mean_steps": 30.47,
+      "mean_steps_successful": 30.47,
+      "mean_collisions": 6.4,
+      "runtime_sec": 0.025
+    },
+    "Risk-Aware A*": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.4,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 7.757,
+      "mean_steps": 31.27,
+      "mean_steps_successful": 31.27,
+      "mean_collisions": 6.13,
+      "runtime_sec": 0.057
+    },
+    "MDP (Value Iteration)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.4,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 7.943,
+      "mean_steps": 28.57,
+      "mean_steps_successful": 28.57,
+      "mean_collisions": 6.3,
+      "runtime_sec": 0.819
+    },
+    "agent.py (Finite-Horizon MDP)": {
+      "episodes": 30,
+      "maps": [
+        "warehouse_a",
+        "warehouse_b",
+        "warehouse_c"
+      ],
+      "seeds_count": 10,
+      "slip_probability": 0.4,
+      "max_steps": 100,
+      "success_rate": 1.0,
+      "mean_reward": 7.95,
+      "mean_steps": 29.17,
+      "mean_steps_successful": 29.17,
+      "mean_collisions": 6.17,
+      "runtime_sec": 1.159
+    }
+  }
+}
