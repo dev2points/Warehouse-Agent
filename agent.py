@@ -1,24 +1,7 @@
-"""SMART WAREHOUSE AI CHALLENGE — FINITE-HORIZON MDP AGENT (DICT IMPLEMENTATION)
-
-Giải pháp tác tử AI sử dụng Quy hoạch động hữu hạn bước (Exact Finite-Horizon MDP):
-- Mô hình hóa chính xác không gian trạng thái s = (row, col, carrying) và hàm chuyển
-  trạng thái ngẫu nhiên theo xác suất trượt `slip_probability`.
-- Đọc động toàn bộ thông số từ observation `obs` (bản đồ, `pickup`, `goal`,
-  `steps_remaining`, `slip_probability`, bảng thưởng `rewards`) — không hard-code
-  bản đồ hay seed đánh giá.
-- Khác với Infinite-Horizon Value Iteration (chính sách tĩnh chỉ phụ thuộc trạng thái s),
-  Finite-Horizon DP tính chính sách phụ thuộc thời gian pi_t*(s) theo đúng số bước còn lại
-  t = steps_remaining, giúp agent tự động điều chỉnh chiến lược khi gần hết giới hạn bước.
-
-Giao diện bắt buộc:
-    agent = Agent()
-    agent.reset(obs)
-    action = agent.act(obs)  # Trả về một trong: 'UP', 'RIGHT', 'DOWN', 'LEFT'
-"""
+"""SMART WAREHOUSE AI CHALLENGE — FINITE-HORIZON MDP AGENT"""
 
 ACTIONS = ('UP', 'RIGHT', 'DOWN', 'LEFT')
 
-# Độ lệch (delta_row, delta_col) ứng với từng hành động
 ACTION_DELTAS = {
     'UP': (-1, 0),
     'RIGHT': (0, 1),
@@ -26,7 +9,6 @@ ACTION_DELTAS = {
     'LEFT': (0, -1),
 }
 
-# Hai hướng trượt vuông góc (mỗi hướng xác suất slip_probability / 2)
 PERPENDICULAR_ACTIONS = {
     'UP': ('LEFT', 'RIGHT'),
     'DOWN': ('LEFT', 'RIGHT'),
@@ -36,47 +18,40 @@ PERPENDICULAR_ACTIONS = {
 
 
 class Agent:
-    """Finite-Horizon MDP Agent dùng cấu trúc từ điển (dict) tối ưu tổng reward kỳ vọng.
+    """Finite-Horizon MDP Agent tối ưu chính xác tổng reward kỳ vọng trong giới hạn max_steps.
 
-    Tham số:
-        gamma (float): Hệ số chiết khấu mặc định 0.999 — gần như khớp hoàn toàn tổng
-            reward không chiết khấu của môi trường, đồng thời ưu tiên hoàn thành nhiệm vụ
-            sớm hơn khi tồn tại nhiều đường đi có tổng reward bằng nhau.
+    Khác với Infinite-Horizon Value Iteration (chỉ phụ thuộc vào trạng thái s),
+    Finite-Horizon DP tính chính sách tối ưu pi_t*(s) theo đúng số bước còn lại
+    t = steps_remaining (với gamma = 0.999, gần khớp hoàn toàn với tổng reward của môi trường
+    và ưu tiên hoàn thành sớm khi có nhiều đường đi cùng tổng reward).
     """
 
     def __init__(self, gamma=0.999):
         self.gamma = gamma
-        self.grid = None
-        self.rows = 0
-        self.cols = 0
-        self.pickup = None
-        self.goal = None
-        self.slip_prob = 0.20
-        self.horizon = 100
         self.policy = {}
+        self.horizon = 100
 
     def reset(self, obs):
-        """Đọc thông số từ obs đầu episode và giải quy hoạch động ngược cho t = 1..horizon."""
+        """Giải quy hoạch động ngược cho t = 1..steps_remaining."""
         self.grid = obs['grid']
         self.rows = len(self.grid)
         self.cols = len(self.grid[0])
         self.pickup = tuple(obs['pickup'])
         self.goal = tuple(obs['goal'])
-        self.slip_prob = float(obs.get('slip_probability', 0.20))
+        self.slip_prob = obs.get('slip_probability', 0.2)
         self.horizon = max(1, int(obs.get('steps_remaining', 100)))
 
-        # Đọc động bảng thưởng từ môi trường (phòng thủ khi obs['rewards'] là None)
         rewards = obs.get('rewards') or {}
-        self.r_step = float(rewards.get('step', -0.10))
-        self.r_bump = float(rewards.get('collision', -0.50))
-        self.r_pickup = float(rewards.get('pickup', 2.00))
-        self.r_goal = float(rewards.get('delivery', 10.00))
-        self.r_shaping = float(rewards.get('shaping_weight', 0.15))
+        self.r_step = rewards.get('step', -0.10)
+        self.r_bump = rewards.get('collision', -0.50)
+        self.r_pickup = rewards.get('pickup', 2.00)
+        self.r_goal = rewards.get('delivery', 10.00)
+        self.r_shaping = rewards.get('shaping_weight', 0.15)
 
         self._solve_finite_horizon()
 
     def act(self, obs):
-        """Tra cứu hành động tối ưu trong O(1) theo (r, c, carrying) và steps_remaining."""
+        """Tra cứu hành động tối ưu theo (r, c, carrying) và steps_remaining."""
         r, c = obs['position']
         carrying = bool(obs['carrying'])
         t = int(obs.get('steps_remaining', 1))
@@ -84,21 +59,13 @@ class Agent:
         return self.policy.get(t, {}).get((r, c, carrying), 'UP')
 
     def _manhattan(self, a, b):
-        """Khoảng cách Manhattan giữa hai tọa độ (r, c)."""
         return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
     def _is_blocked(self, r, c):
-        """Kiểm tra tọa độ (r, c) có nằm ngoài biên bản đồ hoặc là vật cản '#' hay không."""
         return not (0 <= r < self.rows and 0 <= c < self.cols) or self.grid[r][c] == '#'
 
     def _transitions(self, state, action):
-        """Sinh các nhánh chuyển trạng thái (prob, next_state, reward, done) cho (state, action).
-
-        Mô phỏng chính xác quy tắc của core/environment.py:
-        - Đi đúng hướng với xác suất (1 - slip_prob), trượt sang hai hướng vuông góc mỗi hướng slip_prob / 2.
-        - Đâm vật cản/biên -> đứng nguyên tại chỗ và chịu thêm phạt collision.
-        - Reward shaping theo khoảng cách Manhattan chỉ áp dụng khi không có chuyển giai đoạn nhặt hàng.
-        """
+        """Trả về danh sách (prob, next_state, reward, done) cho (state, action)."""
         r, c, carrying = state
         intended_prob = 1.0 - self.slip_prob
         slip_each = self.slip_prob / 2.0
@@ -136,7 +103,6 @@ class Agent:
             if delivered:
                 reward += self.r_goal
 
-            # Chỉ cộng/trừ reward shaping khi không đổi giai đoạn (chưa nhặt hàng trong bước này)
             if not picked_up:
                 new_dist = self._manhattan((nr, nc), current_target)
                 reward += (old_dist - new_dist) * self.r_shaping
@@ -146,13 +112,7 @@ class Agent:
         return results
 
     def _solve_finite_horizon(self):
-        """Quy hoạch động ngược (Backward Induction) từ t = 1 tới t = horizon.
-
-        Công thức Bellman hữu hạn bước với điều kiện biên V_0(s) = 0:
-            Q_t(s, a) = sum_{(p, s', r, done)} p * [r + (0 nếu done ngược lại gamma * V_{t-1}(s'))]
-            V_t(s)    = max_{a in ACTIONS} Q_t(s, a)
-            pi_t*(s)  = argmax_{a in ACTIONS} Q_t(s, a)
-        """
+        """Quy hoạch động ngược từ t = 1 tới t = horizon (gamma = 0.999)."""
         states = [
             (r, c, carrying)
             for r in range(self.rows)
@@ -161,7 +121,6 @@ class Agent:
             for carrying in (False, True)
         ]
 
-        # Tiền tính toán bảng chuyển trạng thái một lần cho mọi (s, a)
         transitions = {
             s: [self._transitions(s, a) for a in ACTIONS]
             for s in states
